@@ -1,0 +1,8 @@
+/target
+/.state
+/vendor/opentui-native/
+/config/providers.toml
+.env
+.env.*
+!.env.example
+*.log

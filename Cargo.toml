@@ -1,0 +1,25 @@
+[package]
+name = "multi-model-coding-engine"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Provider-independent model discovery, qualification, and routing for coding systems."
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+async-trait = "0.1"
+clap = { version = "4.6", features = ["derive"] }
+opentui = { version = "=0.9.19", features = ["tokio"] }
+reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1.54", features = ["macros", "rt-multi-thread", "time", "fs", "sync"] }
+toml = "1.2.3"
+
+[dev-dependencies]
+tempfile = "3"
+
+[[bin]]
+name = "mmce"
+path = "src/main.rs"

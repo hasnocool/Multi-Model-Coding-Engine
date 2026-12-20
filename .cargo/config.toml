@@ -1,0 +1,5 @@
+# OpenTUI's Rust binding links its matching native renderer.
+# Run scripts/fetch-opentui-native.sh before building.
+[env]
+OPENTUI_LIB_DIR = { value = "vendor/opentui-native", relative = true }
+OPENTUI_LIB_HINT = "Run ./scripts/fetch-opentui-native.sh"

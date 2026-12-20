@@ -109,6 +109,16 @@ impl AvailabilityGate {
                 now.saturating_sub(checked) < self.policy.probe_ttl_seconds
             });
             if recently_probed {
+                // A benchmark may have been imported after this still-fresh
+                // probe. Promote it without another quota-consuming request.
+                if record.health.state == RuntimeState::Healthy
+                    && !record.qualified_tasks.is_empty()
+                    && record.state == QualificationState::BenchmarkQualified
+                {
+                    let mut qualified = record.clone();
+                    qualified.state = QualificationState::Active;
+                    self.registry.upsert(qualified).await;
+                }
                 continue;
             }
 
